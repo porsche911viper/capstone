@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sev-Gate | Alerts</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&display=swap" rel="stylesheet">
+<!-- dashboard.css = shared sidebar and top bar. alerts.css = this page only. -->
+<link rel="stylesheet" href="dashboard.css">
+<link rel="stylesheet" href="alerts.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <img src="susanalogo.jpg" alt="Susana Executive Village logo">
+      <span>SEV-GATE</span>
+    </div>
+    <nav class="nav" aria-label="Main">
+      <!-- NAV LINKS: when a page is added, replace each "#" with its filename (e.g. href="activepuvs.html") -->
+      <!-- DASHBOARD PAGE LINK -->
+      <a href="dashboard.html">Dashboard</a>
+      <!-- LOG VEHICLE PAGE LINK -->
+      <a href="logvehicle.html">Log Vehicle</a>
+      <!-- ACTIVE PUVS PAGE LINK -->
+      <a href="activepuvs.html">Active PUVs</a>
+      <!-- ALERTS PAGE LINK -->
+      <a href="alerts.html" class="active" aria-current="page">Alerts</a>
+      <!-- CAMERA PAGE LINK: put the page filename here -->
+      <a href="camera.html">Camera</a>
+      <!-- REPORT PAGE LINK: put the page filename here -->
+      <a href="report.html">Report</a>
+    </nav>
+    <!-- LOGOUT: goes back to the login page -->
+    <a class="logout" href="index.html">Logout</a>
+  </aside>
+
+  <header class="topbar">
+    <h1>ALERTS</h1>
+    <div class="clock">
+      <div><small>CURRENT DATE</small><strong id="date">--/--/----</strong></div>
+      <div><small>CURRENT TIME</small><strong id="time">--:--</strong></div>
+    </div>
+  </header>
+
+  <main class="alerts-main">
+    <div id="alertList"></div>
+    <p class="empty" id="empty" hidden>No alerts right now.</p>
+  </main>
+
+<script>
+  const pad=n=>String(n).padStart(2,'0');
+  const hm=m=>Math.floor(m/60)+'H '+pad(m%60)+'M';
+
+  // Sample data. Replace with records from your database (PHP) later.
+  // [body no., type, minutes over the allowed stay]
+  const ALERTS=[
+    ['21202','PUV (TRICYCLE)',77]
+  ];
+
+  const list=document.getElementById('alertList'), empty=document.getElementById('empty');
+  ALERTS.forEach(a=>{
+    const card=document.createElement('article');
+    card.className='alert-card';
+    card.innerHTML=
+      `<div class="info">`+
+        `<div class="line1"><span>BODY NUMBER: ${a[0]}</span><span>TYPE: ${a[1]}</span></div>`+
+        `<div class="line2">OVERSTAYING ${hm(a[2])}</div>`+
+      `</div>`+
+      `<button type="button" class="resolve">RESOLVED</button>`;
+    // Clicking the button marks the alert as resolved.
+    card.querySelector('.resolve').addEventListener('click',e=>{
+      card.classList.add('done'); e.currentTarget.disabled=true;
+    });
+    list.appendChild(card);
+  });
+  empty.hidden=ALERTS.length>0;
+
+  function tick(){
+    const d=new Date();
+    document.getElementById('date').textContent=pad(d.getMonth()+1)+'/'+pad(d.getDate())+'/'+d.getFullYear();
+    document.getElementById('time').textContent=pad(d.getHours())+':'+pad(d.getMinutes());
+  }
+  tick(); setInterval(tick,1000);
+</script>
+</body>
+</html>

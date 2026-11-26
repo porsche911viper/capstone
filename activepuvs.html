@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sev-Gate | Active PUVs</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&display=swap" rel="stylesheet">
+<!-- dashboard.css = shared sidebar and top bar. activepuvs.css = this page only. -->
+<link rel="stylesheet" href="dashboard.css">
+<link rel="stylesheet" href="activepuvs.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <img src="susanalogo.jpg" alt="Susana Executive Village logo">
+      <span>SEV-GATE</span>
+    </div>
+    <nav class="nav" aria-label="Main">
+      <!-- NAV LINKS: when a page is added, replace each "#" with its filename (e.g. href="activepuvs.html") -->
+      <!-- DASHBOARD PAGE LINK -->
+      <a href="dashboard.html">Dashboard</a>
+      <!-- LOG VEHICLE PAGE LINK -->
+      <a href="logvehicle.html">Log Vehicle</a>
+      <!-- ACTIVE PUVS PAGE LINK -->
+      <a href="activepuvs.html" class="active" aria-current="page">Active PUVs</a>
+      <!-- ALERTS PAGE LINK -->
+      <a href="alerts.html">Alerts</a>
+      <!-- CAMERA PAGE LINK: put the page filename here -->
+      <a href="camera.html">Camera</a>
+      <!-- REPORT PAGE LINK: put the page filename here -->
+      <a href="report.html">Report</a>
+    </nav>
+    <!-- LOGOUT: goes back to the login page -->
+    <a class="logout" href="index.html">Logout</a>
+  </aside>
+
+  <header class="topbar">
+    <h1>ACTIVE PUVS</h1>
+    <div class="clock">
+      <div><small>CURRENT DATE</small><strong id="date">--/--/----</strong></div>
+      <div><small>CURRENT TIME</small><strong id="time">--:--</strong></div>
+    </div>
+  </header>
+
+  <main class="puv-main">
+    <div class="chips">
+      <span class="chip-stat" id="chipActive">0 ACTIVE PUVS</span>
+      <span class="chip-stat over" id="chipOver">0 OVERDUE</span>
+      <span class="chip-stat" id="chipOk">0 WITHIN LIMIT</span>
+    </div>
+
+    <div class="banner" id="banner" role="alert" hidden></div>
+
+    <div class="puv-table" id="puvTable">
+      <div class="prow phead">
+        <span>PUVS (TYPE)</span>
+        <span>ENTRY TIME<br>&amp; DATE</span>
+        <span>BODY NO.</span>
+        <span>STAY ELAPSED<br>COUNTDOWN</span>
+        <span>ALLOWED STAY<br>(SAMPLE)</span>
+        <span>PURPOSE</span>
+      </div>
+    </div>
+  </main>
+
+<script>
+  const pad=n=>String(n).padStart(2,'0');
+  const today=()=>{const d=new Date();return pad(d.getMonth()+1)+'/'+pad(d.getDate())+'/'+d.getFullYear();};
+  const hm=m=>Math.floor(m/60)+'H '+pad(m%60)+'M';
+  const clock=m=>pad(Math.floor(m/60))+':'+pad(m%60)+':00';
+
+  // Sample data. Replace with records from your database (PHP) later.
+  // [type, entry time, body no., minutes elapsed, allowed minutes, purpose]
+  const PUVS=[
+    ['TRICYCLE','08:05','21155',377,300,'DROP-OFF'],
+    ['JEEPNEY','11:48','30412',154,300,'VISIT'],
+    ['TRICYCLE','13:10','14870',72,300,'DROP-OFF'],
+    ['VAN','13:55','09035',27,300,'VISIT']
+  ];
+
+  const table=document.getElementById('puvTable');
+  const over=PUVS.filter(p=>p[3]>p[4]), ok=PUVS.length-over.length;
+
+  PUVS.forEach(p=>{
+    const late=p[3]>p[4], diff=Math.abs(p[4]-p[3]);
+    const row=document.createElement('div');
+    row.className='prow'+(late?' late':''); row.tabIndex=0;
+    row.innerHTML=
+      `<span class="type">${late?'<em class="badge-over">OVERDUE</em>':''}${p[0]}</span>`+
+      `<span>${p[1]}<br>${today()}</span>`+
+      `<span>${p[2]}</span>`+
+      `<span>${hm(p[3])} ELAPSED<br>${clock(diff)} ${late?'OVERDUE':'LEFT'}</span>`+
+      `<span>${hm(p[4])}</span>`+
+      `<span>${p[5]}</span>`;
+    table.appendChild(row);
+  });
+
+  document.getElementById('chipActive').textContent=PUVS.length+' ACTIVE PUVS';
+  document.getElementById('chipOver').textContent=over.length+' OVERDUE';
+  document.getElementById('chipOk').textContent=ok+' WITHIN LIMIT';
+  if(over.length){
+    const b=document.getElementById('banner'), p=over[0];
+    b.textContent=`OVERDUE · ${p[0]} ${p[2]} IS ${hm(p[3]-p[4])} OVER ITS ALLOWED STAY. GUARD ATTENTION REQUIRED.`;
+    b.hidden=false;
+  }
+
+  function tick(){
+    const d=new Date();
+    document.getElementById('date').textContent=today();
+    document.getElementById('time').textContent=pad(d.getHours())+':'+pad(d.getMinutes());
+  }
+  tick(); setInterval(tick,1000);
+</script>
+</body>
+</html>

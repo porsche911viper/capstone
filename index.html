@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sev-Gate | Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="heading">
+    <div class="welcome">Welcome to</div>
+    <div class="sev">Sev-Gate</div>
+  </div>
+
+  <main class="card">
+    <img class="logo" src="susanalogo.jpg" alt="Susana Executive Village logo">
+    <h1>Assigned Access</h1>
+    <p class="lead">Use the username and password assigned by the system administrator. The system will route you to the correct dashboard after successful sign-in.</p>
+
+    <!-- Change action to your PHP login handler, e.g. action="login.php" method="POST" -->
+    <form id="loginForm" action="login.php" method="POST" novalidate>
+      <label for="username">Username</label>
+      <div class="field">
+        <input id="username" name="username" type="text" placeholder="Enter assigned username" autocomplete="username" required>
+      </div>
+
+      <label for="password">Password</label>
+      <div class="field">
+        <input id="password" name="password" type="password" placeholder="Password" autocomplete="current-password" required>
+        <button type="button" class="toggle" id="toggle" aria-label="Show password">Show</button>
+      </div>
+
+      <div class="error" id="error" role="alert">Enter both your username and password.</div>
+
+      <button class="btn" type="submit">Login</button>
+    </form>
+
+    <div class="reset">
+      <strong>Password reset</strong>
+      If you need a password reset, contact the system administrator. They will verify your identity before providing a new password.
+    </div>
+  </main>
+
+  <p class="foot">Shared access for assigned users</p>
+
+<script>
+  const pw=document.getElementById('password'), t=document.getElementById('toggle');
+  t.addEventListener('click',()=>{
+    const show=pw.type==='password';
+    pw.type=show?'text':'password';
+    t.textContent=show?'Hide':'Show';
+    t.setAttribute('aria-label',show?'Hide password':'Show password');
+  });
+  document.getElementById('loginForm').addEventListener('submit',e=>{
+    const u=document.getElementById('username').value.trim(), p=pw.value;
+    e.preventDefault();
+    if(!u||!p){document.getElementById('error').classList.add('show');return;}
+    // Demo: go straight to the dashboard. Replace with your PHP login check (login.php) later.
+    window.location.href='dashboard.html';
+  });
+</script>
+</body>
+</html>

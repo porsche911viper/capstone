@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sev-Gate | Camera</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&display=swap" rel="stylesheet">
+<!-- dashboard.css = shared sidebar and top bar. camera.css = this page only. -->
+<link rel="stylesheet" href="dashboard.css">
+<link rel="stylesheet" href="camera.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <img src="susanalogo.jpg" alt="Susana Executive Village logo">
+      <span>SEV-GATE</span>
+    </div>
+    <nav class="nav" aria-label="Main">
+      <!-- NAV LINKS: when a page is added, replace each "#" with its filename (e.g. href="activepuvs.html") -->
+      <!-- DASHBOARD PAGE LINK -->
+      <a href="dashboard.html">Dashboard</a>
+      <!-- LOG VEHICLE PAGE LINK -->
+      <a href="logvehicle.html">Log Vehicle</a>
+      <!-- ACTIVE PUVS PAGE LINK -->
+      <a href="activepuvs.html">Active PUVs</a>
+      <!-- ALERTS PAGE LINK -->
+      <a href="alerts.html">Alerts</a>
+      <!-- CAMERA PAGE LINK -->
+      <a href="camera.html" class="active" aria-current="page">Camera</a>
+      <!-- REPORT PAGE LINK: put the page filename here -->
+      <a href="report.html">Report</a>
+    </nav>
+    <!-- LOGOUT: goes back to the login page -->
+    <a class="logout" href="index.html">Logout</a>
+  </aside>
+
+  <header class="topbar">
+    <div>
+      <h1>CAMERA</h1>
+      <p>CAMERA MONITORING</p>
+    </div>
+    <div class="clock">
+      <div><small>CURRENT DATE</small><strong id="date">--/--/----</strong></div>
+      <div><small>CURRENT TIME</small><strong id="time">--:--</strong></div>
+    </div>
+  </header>
+
+  <main class="camera-main">
+    <section class="panel cam-panel">
+      <div class="head">
+        <div><h2>GEMINI A.I CAMERA</h2><div class="sub">CAMERA PREVIEW</div></div>
+        <span class="tag">PREVIEW</span>
+      </div>
+      <div class="cambar"><span>GEMINI A.I CAMERA</span><span>PLACEHOLDER</span></div>
+      <!-- CAMERA FEED: replace the placeholder text below with your live feed,
+           e.g. <video autoplay muted></video> or <img src="your-stream-url" alt="Gate camera"> -->
+      <div class="feed" id="feed">CAMERA</div>
+    </section>
+  </main>
+
+<script>
+  const pad=n=>String(n).padStart(2,'0');
+  function tick(){
+    const d=new Date();
+    document.getElementById('date').textContent=pad(d.getMonth()+1)+'/'+pad(d.getDate())+'/'+d.getFullYear();
+    document.getElementById('time').textContent=pad(d.getHours())+':'+pad(d.getMinutes());
+  }
+  tick(); setInterval(tick,1000);
+</script>
+</body>
+</html>

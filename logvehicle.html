@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sev-Gate | Log Vehicle</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <img src="susanalogo.jpg" alt="Susana Executive Village logo">
+      <span>SEV-GATE</span>
+    </div>
+    <nav class="nav" aria-label="Main">
+      <!-- NAV LINKS: when a page is added, replace each "#" with its filename (e.g. href="activepuvs.html") -->
+      <!-- DASHBOARD PAGE LINK -->
+      <a href="dashboard.html">Dashboard</a>
+      <!-- LOG VEHICLE PAGE LINK -->
+      <a href="logvehicle.html" class="active" aria-current="page">Log Vehicle</a>
+      <!-- ACTIVE PUVS PAGE LINK -->
+      <a href="activepuvs.html">Active PUVs</a>
+      <!-- ALERTS PAGE LINK: put the page filename here -->
+      <a href="alerts.html">Alerts</a>
+      <!-- CAMERA PAGE LINK: put the page filename here -->
+      <a href="camera.html">Camera</a>
+      <!-- REPORT PAGE LINK: put the page filename here -->
+      <a href="report.html">Report</a>
+    </nav>
+    <!-- LOGOUT: goes back to the login page -->
+    <a class="logout" href="index.html">Logout</a>
+  </aside>
+
+  <header class="topbar lv-top">
+    <h1>LOG VEHICLE</h1>
+    <select id="typeFilter" aria-label="Filter vehicle logs">
+      <option value="all" selected>All</option>
+      <option value="resident">Resident</option>
+      <option value="visitor">Visitor</option>
+      <option value="puv">PUV</option>
+      <option value="delivery">Delivery</option>
+    </select>
+    <strong class="lv-date" id="date">--/--/----</strong>
+  </header>
+
+  <main class="single">
+    <section class="panel">
+      <div class="head">
+        <div><h2>LIVE VEHICLE LOGS</h2><div class="sub">RECENT ENTRIES AND EXITS AS THEY HAPPEN</div></div>
+        <span class="tag" id="logdate">--/--/----</span>
+      </div>
+
+      <div class="table lv" id="logs">
+        <div class="row th"><span>RFID NO.</span><span>TIME / DATE</span><span>LAST NAME</span><span>PLATE NO.</span></div>
+      </div>
+      <p class="empty" id="empty" hidden>No vehicles match this filter.</p>
+    </section>
+  </main>
+
+<script>
+  const pad=n=>String(n).padStart(2,'0');
+  const today=()=>{const d=new Date();return pad(d.getMonth()+1)+'/'+pad(d.getDate())+'/'+d.getFullYear();};
+
+  // Sample data. Replace with records from your database (PHP) later.
+  // [rfid, time, last name, plate, type]
+  const LOGS=[
+    ['RFID-1042','12:00','REYES','CDS 1233','resident'],
+    ['RFID-1187','11:58','SANTOS','SUV 8841','resident'],
+    ['RFID-0921','11:54','VISITOR','TRC 21202','puv'],
+    ['RFID-0774','11:46','DELIVERY','VAN 1190','delivery'],
+    ['RFID-1042','11:38','REYES','CDS 1233','resident'],
+    ['RFID-1310','11:30','CRUZ','ABC 7782','resident'],
+    ['RFID-0555','11:22','VISITOR','NBG 4471','visitor'],
+    ['RFID-0774','11:10','DELIVERY','TRK 5520','delivery'],
+    ['RFID-0921','11:02','VISITOR','TRC 30318','puv'],
+    ['RFID-1204','10:51','GARCIA','DEF 6643','resident']
+  ];
+  const table=document.getElementById('logs'), sel=document.getElementById('typeFilter'),
+        empty=document.getElementById('empty');
+
+  function render(){
+    table.querySelectorAll('.row:not(.th)').forEach(r=>r.remove());
+    const f=sel.value, rows=LOGS.filter(r=>f==='all'||r[4]===f);
+    rows.forEach(r=>{
+      const el=document.createElement('div'); el.className='row';
+      el.innerHTML=`<span>${r[0]}</span><span>${r[1]} · ${today()}</span><span>${r[2]}</span><span>${r[3]}</span>`;
+      table.appendChild(el);
+    });
+    empty.hidden=rows.length>0;
+  }
+  sel.addEventListener('change',render);
+  document.getElementById('date').textContent=today();
+  document.getElementById('logdate').textContent=today();
+  render();
+</script>
+</body>
+</html>

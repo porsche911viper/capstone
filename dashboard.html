@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sev-Gate | Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <img src="susanalogo.jpg" alt="Susana Executive Village logo">
+      <span>SEV-GATE</span>
+    </div>
+    <nav class="nav" aria-label="Main">
+      <!-- NAV LINKS: when a page is added, replace each "#" with its filename (e.g. href="activepuvs.html") -->
+      <!-- DASHBOARD PAGE LINK -->
+      <a href="dashboard.html" class="active" aria-current="page">Dashboard</a>
+      <!-- LOG VEHICLE PAGE LINK -->
+      <a href="logvehicle.html">Log Vehicle</a>
+      <!-- ACTIVE PUVS PAGE LINK -->
+      <a href="activepuvs.html">Active PUVs</a>
+      <!-- ALERTS PAGE LINK: put the page filename here -->
+      <a href="alerts.html">Alerts</a>
+      <!-- CAMERA PAGE LINK: put the page filename here -->
+      <a href="camera.html">Camera</a>
+      <!-- REPORT PAGE LINK: put the page filename here -->
+      <a href="report.html">Report</a>
+    </nav>
+    <a class="logout" href="index.html">Logout</a>
+  </aside>
+
+  <header class="topbar">
+    <div>
+      <h1>DASHBOARD</h1>
+      <p>LIVE MONITORING VIEW</p>
+    </div>
+    <div class="clock">
+      <div><small>CURRENT DATE</small><strong id="date">--/--/----</strong></div>
+      <div><small>CURRENT TIME</small><strong id="time">--:--</strong></div>
+    </div>
+  </header>
+
+  <main>
+    <div class="col">
+      <section class="panel">
+        <div class="head">
+          <div><h2>LIVE CAMERA PREVIEW</h2><div class="sub">GATE CAMERA · STATIC MONITORING VIEW</div></div>
+          <span class="tag">LIVE PREVIEW</span>
+        </div>
+        <div class="cambar"><span>GATE CAMERA 01</span><span id="camtime">00:00:00</span></div>
+        <div class="camview"><img src="picbg.jpg" alt="Gate camera feed"></div>
+        <div class="info">
+          <div><small>VEHICLE</small><b>SILVER SEDAN</b></div>
+          <div><small>PLATE</small><b>CDS 1233</b></div>
+          <div><small>STATUS</small><b>SCANNING</b></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="head">
+          <div><h2>LIVE VEHICLE LOGS</h2><div class="sub">RECENT ENTRIES AND EXITS AS THEY HAPPEN</div></div>
+          <span class="tag" id="logtime">--:--</span>
+        </div>
+        <div class="table" id="logs">
+          <div class="row th"><span>TIME</span><span>PLATE</span><span>TYPE</span><span>OWNER</span><span>STATUS</span></div>
+          <div class="row"><span>11:58</span><span>CDS 1233</span><span>RESIDENT</span><span>REYES</span><span><i class="pill in">ENTERED</i></span></div>
+          <div class="row"><span>11:54</span><span>TRC 21202</span><span>PUV</span><span>VISITOR</span><span><i class="pill out">EXITED</i></span></div>
+          <div class="row"><span>11:46</span><span>SUV 8841</span><span>RESIDENT</span><span>SANTOS</span><span><i class="pill in">ENTERED</i></span></div>
+          <div class="row"><span>11:42</span><span>VAN 1190</span><span>VISITOR</span><span>DELIVERY</span><span><i class="pill out">EXITED</i></span></div>
+          <div class="row"><span>11:38</span><span>CDS 1233</span><span>RESIDENT</span><span>REYES</span><span><i class="pill out">EXITED</i></span></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="panel">
+        <div class="head">
+          <div><h2>GATE ACTIVITY</h2><div class="sub">CURRENT TRAFFIC AT THE GATE</div></div>
+          <span class="tag">LIVE</span>
+        </div>
+        <div class="stat"><span>RESIDENTS</span><b>18</b></div>
+        <div class="stat"><span>VISITORS</span><b>7</b></div>
+        <div class="stat"><span>PUVS</span><b>3</b></div>
+        <div class="stat"><span>DELIVERIES</span><b>2</b></div>
+        <div class="queue"><small>CURRENT QUEUE</small><b>2 VEHICLES WAITING · 1 RESIDENT · 1 VISITOR</b></div>
+      </section>
+
+      <section class="panel">
+        <div class="head">
+          <div><h2>REAL-TIME ALERTS</h2><div class="sub">AI-DETECTED EVENTS AT THE GATE</div></div>
+          <span class="badge">2 ACTIVE</span>
+        </div>
+        <article class="alert">
+          <div class="top"><span>12:00</span><span class="chip res">RESIDENT</span></div>
+          <b>RESIDENT VEHICLE CDS 1233 DETECTED AT THE GATE</b>
+          <p>PLATE MATCHED · OWNER REYES · ENTERING</p>
+        </article>
+        <article class="alert">
+          <div class="top"><span>11:58</span><span class="chip vis">VISITOR</span></div>
+          <b>VISITOR VEHICLE TRC 21202 DETECTED AT THE GATE</b>
+          <p>PUV TRICYCLE · VISITOR · WAITING FOR CLEARANCE</p>
+        </article>
+        <article class="alert plain">
+          <div class="top"><span>11:54</span><span class="chip clr">CLEARED</span></div>
+          <b>DELIVERY VAN 1190 EXITED THE GATE</b>
+          <p>EXIT RECORDED · DURATION 12 MINUTES</p>
+        </article>
+      </section>
+    </div>
+  </main>
+
+<script>
+  const pad=n=>String(n).padStart(2,'0');
+  function tick(){
+    const d=new Date();
+    document.getElementById('date').textContent=pad(d.getMonth()+1)+'/'+pad(d.getDate())+'/'+d.getFullYear();
+    const hm=pad(d.getHours())+':'+pad(d.getMinutes());
+    document.getElementById('time').textContent=hm;
+    document.getElementById('logtime').textContent=hm;
+    document.getElementById('camtime').textContent=hm+':'+pad(d.getSeconds());
+  }
+  tick(); setInterval(tick,1000);
+</script>
+</body>
+</html>
